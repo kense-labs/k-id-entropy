@@ -1,0 +1,8 @@
+{
+  "scope": "调用标准库系统随机字节源，失败不修改目标。独立提供固定种子的复现序列，仅供测试。",
+  "domain": "目标 32 字节，长度 −1 至 33，核对越界和未请求后缀。不证明熵质量。",
+  "mutant": [
+    "fn entropy_diagnostic(size: i64, count: i64) -> const u8[:] { if count < 0 || count > size { return \"invalid length\"; } return \"\"; }",
+    "fn entropy_diagnostic(size: i64, count: i64) -> const u8[:] { if count < 0 || count >= size { return \"invalid length\"; } return \"\"; }"
+  ]
+}
