@@ -2,6 +2,14 @@
 
 All notable changes to `k-id-entropy` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-21
+
+### Added
+- Added `random_u64`, `random_u32`, `random_range`, `fill_hex`, and `xor_mix` public APIs.
+
+### Changed
+- Optimized `fill_random` to use a stack buffer for requests up to 64 bytes instead of heap allocation.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification
