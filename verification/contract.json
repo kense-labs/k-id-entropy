@@ -2,7 +2,14 @@
   "scope": "调用标准库系统随机字节源，失败不修改目标。独立提供固定种子的复现序列，仅供测试。",
   "domain": "目标 32 字节，长度 −1 至 33，核对越界和未请求后缀。不证明熵质量。",
   "mutant": [
-    "fn entropy_diagnostic(size: i64, count: i64) -> const u8[:] { if count < 0 || count > size { return \"invalid length\"; } return \"\"; }",
-    "fn entropy_diagnostic(size: i64, count: i64) -> const u8[:] { if count < 0 || count >= size { return \"invalid length\"; } return \"\"; }"
-  ]
+    "if count < 0 || count > out.len",
+    "if count < 0 || count >= out.len"
+  ],
+  "verifiedBounds": {
+    "full": 36,
+    "prefix": 35,
+    "previousFull": 35,
+    "previousSource": "577910dbb2d50bd3c10b1f038d447b46acd12c82",
+    "preservedRowsSha256": "5ef719b33ad57e8cec4ad06cc194aea6b5a6ab94b002270de491556f6df92f07"
+  }
 }
