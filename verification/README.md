@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `577910dbb2d50bd3c10b1f038d447b46acd12c82`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `796a6baa28c7f0c20d651ed0520f626fbfb482d7`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为调用标准库系统随机字节源，失败不修改目标。独立提供固定种子的复现序列，仅供测试。
-- [独立判据及枚举](model.k) 生成 35 个观察值，期望为真的有 33 个，为假的有 2 个。
+- [独立判据及枚举](model.k) 生成 36 个观察值，期望为真的有 34 个，为假的有 2 个。
 - 输入边界为目标 32 字节，长度 −1 至 33，核对越界和未请求后缀。不证明熵质量。
-- 契约文件 SHA-256 为 `f3a03cf6e0b5941a831021a08cd8112866f7e01f9cbbeb347a37ae86b91570ac`。
+- 契约文件 SHA-256 为 `43b4df6c929676f721c1a47943abc98278a2f0afefaea4f2c45379e307e70fad`。
 
 ## 结果
 
 ```text
-states: 69 generated, 35 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=34 Evaluate=34
-VERDICT: PASS
 states: 71 generated, 36 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=35 Evaluate=35
+VERDICT: PASS
+states: 73 generated, 37 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=36 Evaluate=36
 VERDICT: PASS
 ```
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `fn entropy_diagnostic(size: i64, count: i64) -> const u8[:] { if count < 0 || count > size { return "invalid length"; } return ""; }` 改为 `fn entropy_diagnostic(size: i64, count: i64) -> const u8[:] { if count < 0 || count >= size { return "invalid length"; } return ""; }` 后，第 33 号观察值出现反例。预期 1，实际 0，后置条件 1。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `if count < 0 || count > out.len` 改为 `if count < 0 || count >= out.len` 后，第 33 号观察值出现反例。预期 1，实际 0，后置条件 1。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
